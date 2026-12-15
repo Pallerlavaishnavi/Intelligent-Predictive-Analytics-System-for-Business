@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intelligent Predictive Analytics System</title>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        color: #333;
+    }
+
+    header {
+        background: #1f3c88;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        background: #274690;
+        padding: 10px;
+    }
+
+    nav a {
+        color: white;
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    nav a:hover {
+        text-decoration: underline;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+    }
+
+    button {
+        background: #1f3c88;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #16306b;
+    }
+
+    footer {
+        text-align: center;
+        padding: 15px;
+        background: #1f3c88;
+        color: white;
+        margin-top: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Intelligent Predictive Analytics System</h1>
+    <p>For Complex Business Decision Making</p>
+</header>
+
+<nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#analysis">Analysis</a>
+    <a href="#prediction">Prediction</a>
+    <a href="#about">About</a>
+</nav>
+
+<div class="container">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="card">
+        <h2>📊 Business Dashboard</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Revenue Trend</h3>
+                <canvas id="chart1"></canvas>
+            </div>
+            <div class="card">
+                <h3>Market Distribution</h3>
+                <canvas id="chart2"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANALYSIS -->
+    <section id="analysis" class="card">
+        <h2>📈 Data Analysis</h2>
+        <p>
+            The system analyzes large-scale business datasets using predictive models,
+            identifying patterns in revenue, customer behavior, and market trends.
+        </p>
+    </section>
+
+    <!-- PREDICTION -->
+    <section id="prediction" class="card">
+        <h2>🤖 Predict Future Outcome</h2>
+        <p>Click the button to simulate AI-based prediction:</p>
+        <button onclick="predict()">Run Prediction</button>
+        <h3 id="result"></h3>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="card">
+        <h2>ℹ About Project</h2>
+        <p>
+            This system uses intelligent predictive analytics techniques to help businesses
+            make data-driven decisions in complex environments.
+        </p>
+    </section>
+
+</div>
+
+<footer>
+    © 2026 Intelligent Predictive Analytics System | Student Project
+</footer>
+
+<script>
+    // Chart 1 - Line Chart (Revenue)
+    new Chart(document.getElementById('chart1'), {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'Revenue',
+                data: [120, 190, 300, 250, 400, 500],
+                borderColor: '#1f3c88',
+                fill: false
+            }]
+        }
+    });
+
+    // Chart 2 - Pie Chart
+    new Chart(document.getElementById('chart2'), {
+        type: 'pie',
+        data: {
+            labels: ['Product A', 'Product B', 'Product C'],
+            datasets: [{
+                data: [45, 30, 25],
+                backgroundColor: ['#1f3c88', '#274690', '#576cbc']
+            }]
+        }
+    });
+
+    // Prediction function
+    function predict() {
+        const values = [
+            "High Growth Expected 📈",
+            "Moderate Growth ⚖",
+            "Market Fluctuation ⚠",
+            "Stable Performance ✅"
+        ];
+        const random = values[Math.floor(Math.random() * values.length)];
+        document.getElementById("result").innerText = "Prediction: " + random;
+    }
+</script>
+
+</body>
+</html>

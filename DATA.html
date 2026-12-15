@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BizPredict - AI-Based Business Predictive Analytics System</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom CSS stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+
+  <!-- LOGIN OVERLAY PORTAL -->
+  <div id="login-overlay" class="login-overlay active">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="logo">
+          <i data-lucide="trending-up"></i>
+          <span>BizPredict</span>
+        </div>
+        <h2>Sign In</h2>
+        <p>Enter your administrator credentials to access dashboard</p>
+      </div>
+      <form id="login-form">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <div class="input-wrapper">
+            <i data-lucide="user"></i>
+            <input type="text" id="username" placeholder="Username (admin)" required autocomplete="username">
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <i data-lucide="lock"></i>
+            <input type="password" id="password" placeholder="Password (admin123)" required autocomplete="current-password">
+          </div>
+        </div>
+        <div id="login-error" class="error-msg hide">Invalid username or password.</div>
+        <button type="submit" class="btn-primary">
+          <span>Login to System</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <div id="app-container" class="app-container hide">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <i data-lucide="trending-up" class="brand-icon"></i>
+        <h1 class="brand-name">BizPredict</h1>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="#dashboard" class="nav-link active" data-tab="dashboard">
+              <i data-lucide="layout-dashboard"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#sales" class="nav-link" data-tab="sales">
+              <i data-lucide="bar-chart-3"></i>
+              <span>Sales Analytics</span>
+            </a>
+          </li>
+          <li>
+            <a href="#customers" class="nav-link" data-tab="customers">
+              <i data-lucide="users"></i>
+              <span>Customer Analytics</span>
+            </a>
+          </li>
+          <li>
+            <a href="#prediction" class="nav-link" data-tab="prediction">
+              <i data-lucide="brain-circuit"></i>
+              <span>Revenue Prediction</span>
+            </a>
+          </li>
+          <li>
+            <a href="#products" class="nav-link" data-tab="products">
+              <i data-lucide="shopping-bag"></i>
+              <span>Product Performance</span>
+            </a>
+          </li>
+          <li>
+            <a href="#trends" class="nav-link" data-tab="trends">
+              <i data-lucide="git-merge"></i>
+              <span>Trend Analysis</span>
+            </a>
+          </li>
+          <li>
+            <a href="#reports" class="nav-link" data-tab="reports">
+              <i data-lucide="file-text"></i>
+              <span>Reports</span>
+            </a>
+          </li>
+          <li>
+            <a href="#alerts" class="nav-link" data-tab="alerts">
+              <i data-lucide="bell"></i>
+              <span>Alerts</span>
+              <span id="alerts-sidebar-badge" class="badge bg-danger hide">0</span>
+            </a>
+          </li>
+          <li>
+            <a href="#settings" class="nav-link" data-tab="settings">
+              <i data-lucide="settings"></i>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#logout" id="logout-btn" class="logout-link">
+          <i data-lucide="log-out"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- WRAPPER FOR HEADER AND MAIN CONTENT -->
+    <div class="main-wrapper">
+      
+      <!-- HEADER -->
+      <header class="main-header">
+        <div class="header-left">
+          <button id="toggle-sidebar-btn" class="icon-btn">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <h2 id="page-title">AI-Based Predictive Analytics System</h2>
+            <p class="header-subtitle">for Business Decision Making</p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Notification Bell -->
+          <div class="notification-bell" id="header-alerts-btn">
+            <button class="icon-btn relative">
+              <i data-lucide="bell"></i>
+              <span id="alerts-header-badge" class="notification-dot bg-danger hide"></span>
+            </button>
+          </div>
+
+          <!-- User Profile -->
+          <div class="user-profile">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100" alt="Admin Face" class="profile-img">
+            <div class="profile-details">
+              <span class="user-name">Admin User</span>
+              <span class="user-role">Administrator</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT CONTAINER -->
+      <main class="main-content">
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="dashboard-tab" class="tab-panel active">
+          <!-- Filter/Time Bar -->
+          <div class="panel-header-bar">
+            <h3>Dashboard Overview</h3>
+            <div class="filter-widgets">
+              <div class="date-selector">
+                <i data-lucide="calendar"></i>
+                <span>01 May 2026 - 31 May 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Widgets Grid -->
+          <div class="stats-grid">
+            <!-- Widget 1: Revenue -->
+            <div class="stat-card">
+              <div class="stat-content">
+                <span class="stat-label">Total Revenue</span>
+                <h3 class="stat-value" id="stat-revenue">$0</h3>
+                <span class="stat-comparison text-success" id="stat-revenue-growth">
+                  <i data-lucide="arrow-up-right"></i> 0% vs last month
+                </span>
+              </div>
+              <div class="stat-icon-wrapper bg-blue-light text-blue">
+                <i data-lucide="dollar-sign"></i>
+              </div>
+            </div>
+
+            <!-- Widget 2: Sales -->
+            <div class="stat-card">
+              <div class="stat-content">
+                <span class="stat-label">Total Sales</span>
+                <h3 class="stat-value" id="stat-sales">0</h3>
+                <span class="stat-comparison text-success" id="stat-sales-growth">
+                  <i data-lucide="arrow-up-right"></i> 0% vs last month
+                </span>
+              </div>
+              <div class="stat-icon-wrapper bg-green-light text-green">
+                <i data-lucide="shopping-cart"></i>
+              </div>
+            </div>
+
+            <!-- Widget 3: Customers -->
+            <div class="stat-card">
+              <div class="stat-content">
+                <span class="stat-label">Total Customers</span>
+                <h3 class="stat-value" id="stat-customers">0</h3>
+                <span class="stat-comparison text-success" id="stat-customers-growth">
+                  <i data-lucide="arrow-up-right"></i> 0% vs last month
+                </span>
+              </div>
+              <div class="stat-icon-wrapper bg-orange-light text-orange">
+                <i data-lucide="users"></i>
+              </div>
+            </div>
+
+            <!-- Widget 4: Profit Margin -->
+            <div class="stat-card">
+              <div class="stat-content">
+                <span class="stat-label">Profit Margin</span>
+                <h3 class="stat-value" id="stat-margin">0%</h3>
+                <span class="stat-comparison text-success" id="stat-margin-growth">
+                  <i data-lucide="arrow-up-right"></i> 0% vs last month
+                </span>
+              </div>
+              <div class="stat-icon-wrapper bg-purple-light text-purple">
+                <i data-lucide="trending-up"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mid section: Revenue Prediction & Sales Category -->
+          <div class="charts-row">
+            <!-- Line Chart card -->
+            <div class="chart-card flex-2">
+              <div class="chart-header">
+                <h4>Revenue Prediction</h4>
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="legend-color bg-blue"></span>Actual Revenue</span>
+                  <span class="legend-item"><span class="legend-color bg-green dashed"></span>Predicted Revenue</span>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="revenueTrendChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Pie Chart card -->
+            <div class="chart-card flex-1">
+              <div class="chart-header">
+                <h4>Sales by Category</h4>
+              </div>
+              <div class="chart-container donut-relative">
+                <canvas id="categorySalesChart"></canvas>
+                <div class="donut-center-text">
+                  <span class="donut-sub">Total Sales</span>
+                  <span class="donut-val" id="donut-total-sales">8,562</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Section: Top Products, Customer Segmentation, Business Trend Heatmap -->
+          <div class="dashboard-bottom-grid">
+            <!-- Products Table -->
+            <div class="bottom-card flex-1-5">
+              <div class="card-header-btn">
+                <h4>Top Performing Products</h4>
+                <button class="text-btn" id="go-products-tab-btn">View All</button>
+              </div>
+              <div class="table-container">
+                <table class="data-table" id="top-products-table">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Sales</th>
+                      <th>Revenue</th>
+                      <th>Growth</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Injected dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Customer Segments -->
+            <div class="bottom-card flex-1">
+              <h4>Customer Segmentation</h4>
+              <div class="chart-container">
+                <canvas id="customerSegmentChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Heatmap / Business Trend Analysis -->
+            <div class="bottom-card flex-1-2">
+              <h4>Business Trend Analysis</h4>
+              <div class="heatmap-widget">
+                <div class="heatmap-header-months">
+                  <div>Metric</div>
+                  <div>Jan</div>
+                  <div>Feb</div>
+                  <div>Mar</div>
+                  <div>Apr</div>
+                  <div>May</div>
+                </div>
+                <div class="heatmap-rows" id="trend-heatmap-rows">
+                  <!-- Injected dynamically -->
+                </div>
+                <div class="heatmap-legend">
+                  <span>Low</span>
+                  <div class="gradient-bar"></div>
+                  <span>High</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prediction Summary Box -->
+          <div class="ai-summary-card">
+            <div class="ai-summary-icon">
+              <i data-lucide="bot"></i>
+            </div>
+            <div class="ai-summary-content">
+              <h5>AI Prediction Summary</h5>
+              <ul class="ai-bullets" id="ai-prediction-summary-bullets">
+                <li>Revenue is predicted to increase by 18.6% in the next quarter.</li>
+                <li>The Electronics category will continue to drive the highest sales.</li>
+                <li>Focus on high value customers for better retention and growth.</li>
+              </ul>
+            </div>
+            <div class="ai-summary-illustration">
+              <svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Cute Robot & Laptop Illustration -->
+                <rect x="25" y="45" width="60" height="35" rx="4" fill="#e9ecef" stroke="#6c757d" stroke-width="2"/>
+                <line x1="20" y1="80" x2="90" y2="80" stroke="#6c757d" stroke-width="3"/>
+                <circle cx="55" cy="25" r="16" fill="#4f46e5" fill-opacity="0.1" stroke="#4f46e5" stroke-width="2"/>
+                <rect x="47" y="19" width="16" height="12" rx="3" fill="#4f46e5"/>
+                <circle cx="51" cy="25" r="1.5" fill="#fff"/>
+                <circle cx="59" cy="25" r="1.5" fill="#fff"/>
+                <line x1="55" y1="9" x2="55" y2="5" stroke="#4f46e5" stroke-width="2"/>
+                <circle cx="55" cy="4" r="2" fill="#4f46e5"/>
+                <path d="M75 55 L85 62 L95 50" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="95" cy="50" r="3" fill="#10b981"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. SALES ANALYTICS VIEW -->
+        <section id="sales-tab" class="tab-panel">
+          <div class="panel-header-bar">
+            <h3>Sales Deep-Dive & Category Analysis</h3>
+          </div>
+
+          <!-- Category Selector Tabs -->
+          <div class="sales-tabs-row" id="sales-category-tabs">
+            <button class="sales-tab-btn active" data-category="Electronics">Electronics</button>
+            <button class="sales-tab-btn" data-category="Fashion">Fashion</button>
+            <button class="sales-tab-btn" data-category="Home & Kitchen">Home & Kitchen</button>
+            <button class="sales-tab-btn" data-category="Beauty">Beauty</button>
+            <button class="sales-tab-btn" data-category="Others">Others</button>
+          </div>
+
+          <div class="charts-row">
+            <!-- Monthly sales line/bar chart -->
+            <div class="chart-card flex-2">
+              <h4>Monthly Sales Trend - <span id="sales-active-category-title">Electronics</span></h4>
+              <div class="chart-container">
+                <canvas id="categoryDetailChart"></canvas>
+              </div>
+            </div>
+            <!-- Subcategory list -->
+            <div class="chart-card flex-1">
+              <h4>Sub-Category Revenue Split</h4>
+              <div class="subcategory-list" id="subcategory-list-container">
+                <!-- Injected dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Sales Summary insights -->
+          <div class="card margin-top-20">
+            <h4>Predictive Market Opportunities</h4>
+            <p id="category-insight-text" class="text-muted">
+              Loading predictive market opportunities for category...
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. CUSTOMER ANALYTICS VIEW -->
+        <section id="customers-tab" class="tab-panel">
+          <div class="panel-header-bar">
+            <h3>Customer Cohorts & Analytics</h3>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-content">
+                <span class="stat-label">Customer Satisfaction Score</span>
+                <h3 class="stat-value" id="cust-stat-satisfaction">4.6 / 5.0</h3>
+                <span class="stat-comparison text-success">
+                  <i data-lucide="smile"></i> Highly Positive
+                </span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-content">
+                <span class="stat-label">Average Customer Lifetime Value</span>
+                <h3 class="stat-value" id="cust-stat-ltv">$625</h3>
+                <span class="stat-comparison text-success">
+                  <i data-lucide="trending-up"></i> +4.8% YoY
+                </span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-content">
+                <span class="stat-label">Net Promoter Score (NPS)</span>
+                <h3 class="stat-value">68</h3>
+                <span class="stat-comparison text-success"> Excellent Range </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="charts-row">
+            <!-- Customer acquisition trend -->
+            <div class="chart-card flex-2">
+              <h4>New Customer Registrations (Jan - Jun)</h4>
+              <div class="chart-container">
+                <canvas id="customerAcquisitionChart"></canvas>
+              </div>
+            </div>
+            <!-- Segment distribution value -->
+            <div class="chart-card flex-1">
+              <h4>Cohort Value Contribution</h4>
+              <div class="chart-container">
+                <canvas id="cohortValueChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. REVENUE PREDICTION VIEW -->
+        <section id="prediction-tab" class="tab-panel">
+          <div class="panel-header-bar">
+            <h3>Intelligent Revenue Prediction Simulator</h3>
+          </div>
+
+          <div class="prediction-container-layout">
+            <!-- Inputs Panel -->
+            <div class="prediction-inputs-panel card">
+              <h4>Simulation Controls</h4>
+              <p class="panel-desc">Adjust variables to run the backend predictive regression model.</p>
+
+              <form id="prediction-sim-form">
+                <div class="form-group">
+                  <div class="slider-label-bar">
+                    <label for="slider-marketing">Monthly Marketing Budget ($)</label>
+                    <span id="val-marketing">$25,000</span>
+                  </div>
+                  <input type="range" id="slider-marketing" min="5000" max="100000" step="500" value="25000">
+                </div>
+
+                <div class="form-group">
+                  <div class="slider-label-bar">
+                    <label for="slider-discount">Average Seasonal Discount (%)</label>
+                    <span id="val-discount">10%</span>
+                  </div>
+                  <input type="range" id="slider-discount" min="0" max="40" step="1" value="10">
+                </div>
+
+                <div class="form-group">
+                  <div class="slider-label-bar">
+                    <label for="slider-seasonality">Macro Seasonality Index</label>
+                    <span id="val-seasonality">1.0x</span>
+                  </div>
+                  <input type="range" id="slider-seasonality" min="0.5" max="2.0" step="0.05" value="1.0">
+                </div>
+
+                <div class="form-group">
+                  <label for="select-category-focus">Primary Category Focus</label>
+                  <select id="select-category-focus" class="form-select">
+                    <option value="Electronics">Electronics</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Home & Kitchen">Home & Kitchen</option>
+                    <option value="Beauty">Beauty</option>
+                    <option value="Others">Others</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn-primary full-width margin-top-20">
+                  <i data-lucide="play"></i>
+                  <span>Execute AI Simulation</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Outputs Panel -->
+            <div class="prediction-outputs-panel flex-2">
+              <div class="card height-full">
+                <h4>Simulated Revenue Forecast (Jul - Dec)</h4>
+                <div class="sim-insights-bar">
+                  <div class="sim-stat">
+                    <span>Forecasted Cumulative Revenue</span>
+                    <h4 id="sim-total-forecast-val">$945,000</h4>
+                  </div>
+                  <div class="sim-stat">
+                    <span>Peak Month Sales</span>
+                    <h4 id="sim-peak-month-val">Dec ($210,000)</h4>
+                  </div>
+                </div>
+                <div class="chart-container height-large">
+                  <canvas id="predictionSimulationChart"></canvas>
+                </div>
+                <div class="ai-generated-box margin-top-20">
+                  <h5><i data-lucide="sparkles"></i> Predictive AI Summary</h5>
+                  <p id="prediction-ai-summary-text">
+                    Adjust simulation controls and click execute to observe predicted revenue changes.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. PRODUCT PERFORMANCE VIEW -->
+        <section id="products-tab" class="tab-panel">
+          <div class="panel-header-bar">
+            <h3>Product Performance Catalog</h3>
+            <button id="add-product-btn" class="btn-primary">
+              <i data-lucide="plus"></i>
+              <span>Add New Product</span>
+            </button>
+          </div>
+
+          <!-- Product Form Modal -->
+          <div id="product-modal" class="modal-overlay hide">
+            <div class="modal-card">
+              <div class="modal-header">
+                <h4 id="product-modal-title">Add Product</h4>
+                <button id="close-product-modal-btn" class="icon-btn">
+                  <i data-lucide="x"></i>
+                </button>
+              </div>
+              <form id="product-form">
+                <input type="hidden" id="product-id">
+                <div class="form-group">
+                  <label for="product-name">Product Name</label>
+                  <input type="text" id="product-name" required placeholder="e.g. Mechanical Keyboard">
+                </div>
+                <div class="form-row">
+                  <div class="form-group flex-1">
+                    <label for="product-sales">Monthly Sales Units</label>
+                    <input type="number" id="product-sales" required min="1" placeholder="e.g. 500">
+                  </div>
+                  <div class="form-group flex-1">
+                    <label for="product-revenue">Revenue ($)</label>
+                    <input type="number" id="product-revenue" required min="1" step="0.01" placeholder="e.g. 25000">
+                  </div>
+                  <div class="form-group flex-1">
+                    <label for="product-growth">Growth Rate (%)</label>
+                    <input type="number" id="product-growth" required step="0.1" placeholder="e.g. 12.5">
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" id="cancel-product-modal-btn" class="btn-secondary">Cancel</button>
+                  <button type="submit" class="btn-primary">Save Product</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Products Table Card -->
+          <div class="card">
+            <div class="table-container">
+              <table class="data-table" id="full-products-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Product Name</th>
+                    <th>Sales Volume</th>
+                    <th>Revenue ($)</th>
+                    <th>Growth Rate (%)</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="full-products-tbody">
+                  <!-- Injected dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. TREND ANALYSIS VIEW -->
+        <section id="trends-tab" class="tab-panel">
+          <div class="panel-header-bar">
+            <h3>Business Correlation & Trend Analysis</h3>
+          </div>
+
+          <div class="charts-row">
+            <!-- Heatmap detail explanation -->
+            <div class="chart-card flex-1">
+              <h4>Factor Multipliers Correlation</h4>
+              <p class="panel-desc">Click cells in the correlation grid to view direct marketing efficiency recommendations.</p>
+              <div class="heatmap-big-container">
+                <!-- Heatmap grid rendering -->
+                <div class="heatmap-widget-large">
+                  <div class="heatmap-large-header">
+                    <div>Metric</div>
+                    <div>Jan</div>
+                    <div>Feb</div>
+                    <div>Mar</div>
+                    <div>Apr</div>
+                    <div>May</div>
+                  </div>
+                  <div class="heatmap-large-rows" id="large-heatmap-rows">
+                    <!-- Injected dynamically -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Predictive variables bar chart -->
+            <div class="chart-card flex-1">
+              <h4>Dynamic Business Trajectory (Jan - May)</h4>
+              <div class="chart-container">
+                <canvas id="trendBarChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Correlation detail box -->
+          <div class="card margin-top-20" id="correlation-detail-box">
+            <h4><i data-lucide="info" class="text-blue vertical-align-middle"></i> Predictive Correlation Insight</h4>
+            <p id="correlation-explanation-text">Select any heatmap box above to view regression correlations.</p>
+          </div>
+        </section>
+
+        <!-- 7. REPORTS VIEW -->
+        <section id="reports-tab" class="tab-panel">
+          <div class="panel-header-bar">
+            <h3>Generate Business Predictive Reports</h3>
+          </div>
+
+          <div class="report-selection-layout">
+            <div class="report-config-panel card">
+              <h4>Report Criteria</h4>
+              <form id="report-form">
+                <div class="form-group">
+                  <label for="report-category">Focus Scope</label>
+                  <select id="report-category" class="form-select">
+                    <option value="all">All Category Analytics</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="fashion">Fashion</option>
+                    <option value="home & kitchen">Home & Kitchen</option>
+                    <option value="beauty">Beauty</option>
+                    <option value="others">Others</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="report-format">Output Format</label>
+                  <select id="report-format" class="form-select">
+                    <option value="json">Structured JSON Data</option>
+                    <option value="csv">Standard CSV Spreadsheet</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn-primary full-width margin-top-20">
+                  <i data-lucide="download-cloud"></i>
+                  <span>Compile and Download</span>
+                </button>
+              </form>
+            </div>
+
+            <div class="report-preview-panel flex-2 card">
+              <h4>Data Compiler Preview</h4>
+              <div class="compiler-preview-box" id="report-preview-container">
+                <span class="preview-placeholder">Configure parameters on the left and compile to preview data payload here.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. ALERTS VIEW -->
+        <section id="alerts-tab" class="tab-panel">
+          <div class="panel-header-bar">
+            <h3>AI System Alerts & Operational Anomalies</h3>
+            <button id="dismiss-all-alerts-btn" class="btn-secondary">Clear Read Notifications</button>
+          </div>
+
+          <div class="alerts-list-wrapper" id="alerts-list-container">
+            <!-- Injected dynamically -->
+          </div>
+        </section>
+
+        <!-- 9. SETTINGS VIEW -->
+        <section id="settings-tab" class="tab-panel">
+          <div class="panel-header-bar">
+            <h3>System Settings & Control Variables</h3>
+          </div>
+
+          <div class="settings-grid-layout">
+            <div class="card">
+              <h4>Business & Targets Configuration</h4>
+              <form id="settings-form" class="margin-top-20">
+                <div class="form-group">
+                  <label for="settings-business-name">Business / Title Label</label>
+                  <input type="text" id="settings-business-name" class="form-input" value="BizPredict Corp">
+                </div>
+                <div class="form-row">
+                  <div class="form-group flex-1">
+                    <label for="settings-growth-target">Target Growth Rate (%)</label>
+                    <input type="number" id="settings-growth-target" class="form-input" value="15">
+                  </div>
+                  <div class="form-group flex-1">
+                    <label for="settings-margin-target">Target Profit Margin (%)</label>
+                    <input type="number" id="settings-margin-target" class="form-input" value="25">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="settings-currency">System Base Currency</label>
+                  <select id="settings-currency" class="form-select">
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="INR">INR (₹)</option>
+                  </select>
+                </div>
+                <div class="form-group flex-row align-items-center">
+                  <input type="checkbox" id="settings-notifications" class="form-checkbox" checked>
+                  <label for="settings-notifications" class="margin-left-10">Enable real-time AI warnings & alerts</label>
+                </div>
+                
+                <button type="submit" class="btn-primary margin-top-20">
+                  <i data-lucide="check"></i>
+                  <span>Apply Configurations</span>
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h4>Visual Styles & Interface</h4>
+              <p class="panel-desc">Customize UI color rendering options.</p>
+              
+              <div class="theme-selection-box margin-top-20">
+                <span class="theme-label">Interface Theme</span>
+                <div class="theme-buttons">
+                  <button id="theme-light-btn" class="theme-btn active">
+                    <i data-lucide="sun"></i>
+                    <span>Light Mode</span>
+                  </button>
+                  <button id="theme-dark-btn" class="theme-btn">
+                    <i data-lucide="moon"></i>
+                    <span>Dark Mode</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="alert bg-blue-light text-blue margin-top-20">
+                <h5>System Diagnostic Status</h5>
+                <p>AI Engine State: <strong>Online</strong><br>Predictive Model version: v1.4.2<br>Response latency: 4ms</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="app-footer">
+        <p>© 2026 Intelligent Predictive Analytics System on Business | Student Prototype</p>
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Custom JavaScript application script -->
+  <script src="app.js"></script>
+</body>
+</html>
